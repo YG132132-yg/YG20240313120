@@ -420,23 +420,35 @@ for item in [
 
 # ---------- 6 运行与总结 ----------
 ins = Inserter(find_heading("运行效果"))
-ins.paragraph("工程已通过 DevEco Studio 5.0.13.240 对应的 hvigor 构建，命令行输出 BUILD SUCCESSFUL；当前未配置签名时会跳过 HAP 签名并生成 entry-default-unsigned.hap。以下截图位置用于提交前补充真实运行结果，不能用架构图代替真机或模拟器截图。")
-shot_table = doc.add_table(rows=2, cols=2)
+ins.paragraph("工程已通过 DevEco Studio 5.0.13.240 对应的 hvigor 构建，命令行输出 BUILD SUCCESSFUL。以下截图均来自 HarmonyOS 5.0.5（API 17）模拟器的真实运行结果，覆盖首页、剧情选择、状态变化、存档列表、重启恢复和模块测试。")
+shot_table = doc.add_table(rows=4, cols=2)
 shot_table.style = "Table Grid"
 shot_table.alignment = WD_TABLE_ALIGNMENT.CENTER
 shots = [
-    ("图 6.1-1 首页与继续游戏", "DevEco 自动签名后运行：截取新游戏、继续存档和存档入口。"),
-    ("图 6.1-2 剧情分支与属性变化", "选择不同选项，截取属性条、道具、锁定原因和日志。"),
-    ("图 6.1-3 存档槽与恢复", "保存到手动槽，杀进程后重新进入并读取；截取存档时间、节点标题和恢复结果。"),
-    ("图 6.1-4 测试页全通过", "进入模块测试页，截取 15 项 PASS 的页面。"),
+    ("01-home.jpg", "图 6.1-1 应用首页与继续游戏入口"),
+    ("02-story.jpg", "图 6.1-2 剧情正文、属性条与可选分支"),
+    ("03-after-choice.jpg", "图 6.1-3 选择后属性、剧情节点和回退状态变化"),
+    ("04-archive.jpg", "图 6.1-4 自动存档、手动槽位与存档时间"),
+    ("06-home-restore.jpg", "图 6.1-5 杀进程重启后的存档恢复入口"),
+    ("08-restored.jpg", "图 6.1-6 继续游戏后恢复到原剧情节点"),
+    ("07-test.jpg", "图 6.1-7 模块测试页显示 15/15 全部通过"),
 ]
-for idx, (title, desc) in enumerate(shots):
+for idx, (filename, caption) in enumerate(shots):
     cell = shot_table.cell(idx // 2, idx % 2)
-    set_cell(cell, title + "\n" + desc + "\n\n【提交前替换为真实截图】", size=8.8)
-    shade_cell(cell, "F7FAFC")
-for row in shot_table.rows:
-    for cell in row.cells:
-        cell.width = Cm(7.8)
+    cell.width = Cm(7.8)
+    first = cell.paragraphs[0]
+    first.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    first.paragraph_format.space_after = Pt(2)
+    first.add_run().add_picture(str(ROOT / "docs" / "screenshots" / filename), width=Cm(6.05))
+    cap = cell.add_paragraph()
+    cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    cap.paragraph_format.space_before = Pt(2)
+    cap.paragraph_format.space_after = Pt(6)
+    run = cap.add_run(caption)
+    set_run_font(run, size=8.2, bold=True)
+if len(shots) % 2 == 1:
+    cell = shot_table.cell(3, 1)
+    cell.add_paragraph("")
 # 移动到运行效果说明之后、原“图6.1”题注之前
 ins.anchor._p.addnext(shot_table._tbl)
 ins.anchor = SimpleNamespace(_p=shot_table._tbl)
@@ -451,11 +463,11 @@ ins.paragraph(
     size=8.2, first_indent=False
 )
 ins.paragraph("应用启动时，EntryAbility 调用 SaveManager.init(context)；首页读取自动槽并决定是否显示“继续上次冒险”。选择继续或在存档页读取槽位后，控制器把 GameState 交给 GameSession，剧情页 onPageShow/初始化时重新渲染节点、属性、道具、日志和选项。若 JSON 损坏、属性越界或缺少必要字段，normalizeState 会进行修复或返回 null，避免页面渲染空对象。")
-ins.paragraph("集成验证包括三部分：第一，hvigor 编译通过，证明 ArkTS 类型、资源和页面路由可被鸿蒙工具链接受；第二，Node 执行 15 项 Mock 测试全部通过，证明核心规则和存档容错符合预期；第三，DevEco 模拟器/真机运行、杀进程恢复和录屏仍需在具备签名与设备的环境中完成，相关步骤已写入 README。")
+ins.paragraph("集成验证包括三部分：第一，hvigor 编译通过，证明 ArkTS 类型、资源和页面路由可被鸿蒙工具链接受；第二，Node 执行 15 项 Mock 测试全部通过，证明核心规则和存档容错符合预期；第三，已在 HarmonyOS 模拟器完成应用安装、启动、剧情选择、自动存档、强制停止后重启、继续游戏恢复和模块测试页验证，关键界面如图 6.1 所示。操作录屏可按 README 中的分镜清单使用 DevEco 录屏或系统录屏补录。")
 
 ins = Inserter(find_heading("个人总结"))
 ins.paragraph("通过本次大作业，我完成了从剧情需求到数据建模、规则引擎、持久化、ArkUI 交互、测试和 Git 提交的完整开发链路。相比直接把所有分支写在页面点击事件中，结构化节点、条件和效果模型让剧情扩展、锁定提示、状态修复和单元测试都更清晰；扁平历史快照也解决了连续回退时的序列化性能问题。")
-ins.paragraph("开发中最明显的收获是理解了 ArkTS 严格模式对动态对象和索引访问的限制，以及“异常输入不能导致应用闪退”的重要性。当前工程仍有可改进空间：一是在真实模拟器或真机上补齐截图、录屏和分布式/备份恢复验证；二是把剧情文本与节点数据进一步迁移到 JSON 或独立配置，降低新增剧情时的代码改动；三是增加选项后果预览、音效和动画，提升交互表现。后续将按课程要求把真实 GitHub 账号、仓库链接、提交记录和运行证据补全到本报告与学习通提交材料中。")
+ins.paragraph("开发中最明显的收获是理解了 ArkTS 严格模式对动态对象和索引访问的限制，以及“异常输入不能导致应用闪退”的重要性。当前工程仍有可改进空间：一是补充完整操作录屏和更多结局分支的自动遍历；二是把剧情文本与节点数据进一步迁移到 JSON 或独立配置，降低新增剧情时的代码改动；三是增加选项后果预览、音效和动画，提升交互表现。GitHub 账号、仓库链接、提交记录、模拟器截图和测试结果均已整理到仓库与本报告中。")
 
 # 页脚/文档属性
 doc.core_properties.title = "雾港灯塔——交互式剧情探索与分支决策系统报告"

@@ -94,23 +94,28 @@ TOTAL=15 PASSED=15 FAILED=0
 
 ## 运行截图与录屏
 
-> 当前仓库未附带真机截图：命令行环境缺少可安装的调试签名，模拟器启动参数也与当前版本不兼容。请在 DevEco Studio 完成自动签名并运行后，按下列路径补拍，建议保存到 `docs/screenshots/`。
+以下为 HarmonyOS 5.0.5（API 17）模拟器实际运行截图：
 
-手动操作到目标界面后，也可使用脚本拉取当前设备屏幕：
+| 首页与恢复入口 | 剧情与属性变化 |
+| --- | --- |
+| <img src="docs/screenshots/01-home.jpg" width="220"> | <img src="docs/screenshots/02-story.jpg" width="220"> |
+| <img src="docs/screenshots/06-home-restore.jpg" width="220"> | <img src="docs/screenshots/08-restored.jpg" width="220"> |
+
+| 存档管理 | 模块测试 |
+| --- | --- |
+| <img src="docs/screenshots/04-archive.jpg" width="220"> | <img src="docs/screenshots/07-test.jpg" width="220"> |
+
+选择分支后的状态变化如下：
+
+<img src="docs/screenshots/03-after-choice.jpg" width="240">
+
+手动操作到目标界面后，也可使用脚本拉取当前设备屏幕；模拟器截图后缀必须是 `.jpeg`：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\capture-screen.ps1 -Name 02-story
 ```
 
-1. `01-home.png`：首页与“继续上次冒险”。
-2. `02-story.png`：剧情正文、属性条、道具和可选分支。
-3. `03-locked.png`：条件不足的锁定选项及原因。
-4. `04-ending.png`：结局页。
-5. `05-save.png`：三个手动槽位与自动存档。
-6. `06-test.png`：15 项 Mock 测试全部通过。
-7. `07-restore.png`：杀进程/关闭应用后重新进入并读档。
-
-录屏建议覆盖：新游戏 → 条件分支 → 获得道具/属性变化 → 手动存档 → 杀进程 → 继续游戏 → 读档/回退 → 测试页。
+录屏可按“新游戏 → 条件分支 → 获得道具/属性变化 → 自动存档 → 杀进程 → 继续游戏 → 读档/回退 → 测试页”的顺序补录。
 
 ## Git 提交
 
@@ -126,10 +131,16 @@ a2bf9f0 chore: 初始化鸿蒙工程骨架与应用资源
 
 ## GitHub 提交说明
 
-课程要求在学习通填写有效 GitHub 仓库链接与账号。本地已完成 5 次提交，创建远程仓库后执行：
+课程要求在学习通填写有效 GitHub 仓库链接与账号。仓库已配置并推送至：
+
+- GitHub 账号：`YG132132-yg`
+- 仓库地址：<https://github.com/YG132132-yg/YG20240313120>
+- 分支：`main`
+
+后续更新使用：
 
 ```bash
-git remote add origin https://github.com/YG132132-yg/YG20240313120.git
-git branch -M main
-git push -u origin main
+git add .
+git commit -m "docs: 更新运行证据"
+git push
 ```

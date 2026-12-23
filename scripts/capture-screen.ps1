@@ -24,8 +24,8 @@ if ($targets -match "\[Empty\]" -or $targets.Trim().Length -eq 0) {
 }
 
 $safeName = ($Name -replace '[^a-zA-Z0-9_\-]', '_')
-$remotePath = "/data/local/tmp/$safeName.png"
-$localPath = Join-Path $outDir "$safeName.png"
+$remotePath = "/data/local/tmp/$safeName.jpeg"
+$localPath = Join-Path $outDir "$safeName.jpg"
 
 & $hdc shell "snapshot_display -f $remotePath"
 if ($LASTEXITCODE -ne 0) {
