@@ -121,7 +121,7 @@ a2bf9f0 chore: 初始化鸿蒙工程骨架与应用资源
 课程要求在学习通填写有效 GitHub 仓库链接与账号。本地已完成 5 次提交，创建远程仓库后执行：
 
 ```bash
-git remote add origin https://github.com/<你的GitHub用户名>/StoryDecision.git
+git remote add origin https://github.com/YG132132-yg/YG20240313120.git
 git branch -M main
 git push -u origin main
 ```

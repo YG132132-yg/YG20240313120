@@ -227,8 +227,8 @@ basic_rows = {
     "作品名称": "雾港灯塔——交互式剧情探索与分支决策系统",
     "指定主题": "主题一：交互式剧情探索与分支决策系统",
     "姓名（学号）": "颜果（20240313120）",
-    "GitHub 账号": "【提交前替换为本人 GitHub 用户名】",
-    "GitHub 仓库链接": "【提交前替换为有效仓库 URL，例如 https://github.com/你的用户名/StoryDecision】",
+    "GitHub 账号": "YG132132-yg",
+    "GitHub 仓库链接": "https://github.com/YG132132-yg/YG20240313120.git",
     "小组成员": "无（独立完成）",
     "开发环境": "DevEco Studio 5.0.13.240；HarmonyOS 5.0.5（API 17）；ArkTS、ArkUI、@kit.ArkData；Node.js 18.20.1、hvigor",
 }
