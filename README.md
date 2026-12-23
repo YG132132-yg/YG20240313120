@@ -94,7 +94,13 @@ TOTAL=15 PASSED=15 FAILED=0
 
 ## 运行截图与录屏
 
-> 当前仓库未附带真机截图：命令行环境缺少可安装的调试签名，模拟器启动参数也与当前版本不兼容。请在 DevEco Studio 完成自动签名并运行后，按下列路径补拍，建议保存到 `docs/screenshots/`：
+> 当前仓库未附带真机截图：命令行环境缺少可安装的调试签名，模拟器启动参数也与当前版本不兼容。请在 DevEco Studio 完成自动签名并运行后，按下列路径补拍，建议保存到 `docs/screenshots/`。
+
+手动操作到目标界面后，也可使用脚本拉取当前设备屏幕：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\capture-screen.ps1 -Name 02-story
+```
 
 1. `01-home.png`：首页与“继续上次冒险”。
 2. `02-story.png`：剧情正文、属性条、道具和可选分支。
