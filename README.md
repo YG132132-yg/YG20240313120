@@ -108,6 +108,8 @@ TOTAL=15 PASSED=15 FAILED=0
 
 ## Git 提交
 
+核心功能提交如下；文档、报告、GitHub 信息和远程初始提交合并记录可在 GitHub 历史中查看。
+
 ```text
 e066afc chore: 补充模块构建配置、备份能力与测试骨架
 8c7cc8a test: 新增15项正常/边界/异常Mock测试证据

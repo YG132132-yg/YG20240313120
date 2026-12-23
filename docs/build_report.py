@@ -384,7 +384,7 @@ for table in doc.tables:
         fill_table(table, git_rows, sizes=[2.0, 5.0, 8.2])
         ins.anchor = SimpleNamespace(_p=table._tbl)
         break
-ins.paragraph("本地仓库已完成上述 5 次提交。正式提交到 GitHub 后，应在学习通填写本人 GitHub 账号、远程仓库地址和仓库网页；报告中的提交记录与本地 git log 保持一致。", size=9.5)
+ins.paragraph("下表列出 5 个核心功能提交；README、架构图、测试证据、课程报告、GitHub 仓库信息及远程初始提交合并等后续记录，可在 GitHub 提交历史中查看。GitHub 账号、远程仓库地址和仓库链接已填写在基本信息表中。", size=9.5)
 
 # ---------- 5 测试 ----------
 ins = Inserter(find_heading("Mock测试设计"))
