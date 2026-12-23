@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="1060" viewBox="0 0 860 1060" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#5B7A99"/>
+    </marker>
+  </defs>
+  <rect width="860" height="1060" fill="#FFFFFF"/>
+  <text x="430" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#102A43">剧情选择与存档恢复业务流程</text>
+
+  <g font-size="13" fill="#102A43" text-anchor="middle">
+    <rect x="250" y="66" width="360" height="46" rx="23" fill="#E8F2FE" stroke="#9CC3F2"/>
+    <text x="430" y="95">启动应用，EntryAbility 初始化存档</text>
+
+    <line x1="430" y1="112" x2="430" y2="136" stroke="#5B7A99" stroke-width="2" marker-end="url(#ar2)"/>
+    <rect x="250" y="138" width="360" height="46" rx="10" fill="#FFFFFF" stroke="#9CC3F2"/>
+    <text x="430" y="167">首页：检测自动存档是否存在</text>
+
+    <line x1="430" y1="184" x2="430" y2="208" stroke="#5B7A99" stroke-width="2" marker-end="url(#ar2)"/>
+    <polygon points="430,210 570,252 430,294 290,252" fill="#FFF7E6" stroke="#E3C27A"/>
+    <text x="430" y="248">继续游戏？</text>
+    <text x="430" y="266" font-size="11" fill="#7A5A12">是：读取 Preferences</text>
+
+    <line x1="290" y1="252" x2="170" y2="252" stroke="#5B7A99" stroke-width="2"/>
+    <line x1="170" y1="252" x2="170" y2="330" stroke="#5B7A99" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="220" y="244" font-size="11" fill="#627D98">是</text>
+    <rect x="50" y="332" width="240" height="52" rx="10" fill="#EAF6F1" stroke="#8FD3BC"/>
+    <text x="170" y="354">校验并恢复状态</text>
+    <text x="170" y="372" font-size="11" fill="#4E7A68">损坏则安全返回 null</text>
+
+    <line x1="570" y1="252" x2="690" y2="252" stroke="#5B7A99" stroke-width="2"/>
+    <line x1="690" y1="252" x2="690" y2="330" stroke="#5B7A99" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="642" y="244" font-size="11" fill="#627D98">否</text>
+    <rect x="570" y="332" width="240" height="52" rx="10" fill="#EAF6F1" stroke="#8FD3BC"/>
+    <text x="690" y="354">创建新游戏初始状态</text>
+    <text x="690" y="372" font-size="11" fill="#4E7A68">属性/标志/道具/日志</text>
+
+    <line x1="170" y1="384" x2="380" y2="424" stroke="#5B7A99" stroke-width="2" marker-end="url(#ar2)"/>
+    <line x1="690" y1="384" x2="480" y2="424" stroke="#5B7A99" stroke-width="2" marker-end="url(#ar2)"/>
+
+    <rect x="250" y="426" width="360" height="48" rx="10" fill="#FFFFFF" stroke="#9CC3F2"/>
+    <text x="430" y="455">渲染当前节点文本、属性、道具与选项</text>
+
+    <line x1="430" y1="474" x2="430" y2="498" stroke="#5B7A99" stroke-width="2" marker-end="url(#ar2)"/>
+    <rect x="250" y="500" width="360" height="48" rx="10" fill="#FFFFFF" stroke="#9CC3F2"/>
+    <text x="430" y="529">用户点击选项，引擎校验条件</text>
+
+    <line x1="430" y1="548" x2="430" y2="572" stroke="#5B7A99" stroke-width="2" marker-end="url(#ar2)"/>
+    <polygon points="430,574 566,614 430,654 294,614" fill="#FFF7E6" stroke="#E3C27A"/>
+    <text x="430" y="610">条件是否满足？</text>
+    <text x="430" y="628" font-size="11" fill="#7A5A12">含道具/标志/属性/组合条件</text>
+
+    <line x1="294" y1="614" x2="170" y2="614" stroke="#C06A6A" stroke-width="2"/>
+    <line x1="170" y1="614" x2="170" y2="700" stroke="#C06A6A" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="226" y="606" font-size="11" fill="#A34B4B">否</text>
+    <rect x="48" y="702" width="244" height="50" rx="10" fill="#FDEEEE" stroke="#E5A9A9"/>
+    <text x="170" y="723">禁用并提示锁定原因</text>
+    <text x="170" y="741" font-size="11" fill="#A34B4B">状态不变，等待其他选择</text>
+
+    <line x1="566" y1="614" x2="690" y2="614" stroke="#3E8E6E" stroke-width="2"/>
+    <line x1="690" y1="614" x2="690" y2="700" stroke="#3E8E6E" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="636" y="606" font-size="11" fill="#2E7D5B">是</text>
+    <rect x="568" y="702" width="244" height="50" rx="10" fill="#EAF6F1" stroke="#8FD3BC"/>
+    <text x="690" y="723">保存扁平快照并执行效果</text>
+    <text x="690" y="741" font-size="11" fill="#4E7A68">属性钳制/道具去重/标志更新</text>
+
+    <line x1="690" y1="752" x2="690" y2="782" stroke="#3E8E6E" stroke-width="2" marker-end="url(#ar2)"/>
+    <rect x="568" y="784" width="244" height="48" rx="10" fill="#FFFFFF" stroke="#9CC3F2"/>
+    <text x="690" y="805">跳转下一节点</text>
+    <text x="690" y="823" font-size="11" fill="#627D98">体力≤0 强制失败结局</text>
+
+    <line x1="568" y1="808" x2="492" y2="808" stroke="#5B7A99" stroke-width="2"/>
+    <line x1="492" y1="808" x2="492" y2="884" stroke="#5B7A99" stroke-width="2"/>
+    <line x1="492" y1="884" x2="430" y2="884" stroke="#5B7A99" stroke-width="2" marker-end="url(#ar2)"/>
+
+    <rect x="250" y="858" width="360" height="52" rx="10" fill="#E8F2FE" stroke="#9CC3F2"/>
+    <text x="430" y="880">自动写入 Preferences</text>
+    <text x="430" y="899" font-size="11" fill="#4E7A68">也可手动存入 1/2/3 槽位或回退一步</text>
+
+    <line x1="430" y1="910" x2="430" y2="936" stroke="#5B7A99" stroke-width="2" marker-end="url(#ar2)"/>
+    <rect x="250" y="938" width="360" height="54" rx="27" fill="#EAF6F1" stroke="#8FD3BC"/>
+    <text x="430" y="960">到达结局：展示结局与重新开始</text>
+    <text x="430" y="979" font-size="11" fill="#4E7A68">关闭重启后可继续或读档恢复</text>
+  </g>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#5B7A99"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="720" fill="#FFFFFF"/>
+  <text x="40" y="40" font-size="24" font-weight="700" fill="#102A43">《雾港灯塔》系统架构与数据流</text>
+  <text x="40" y="64" font-size="13" fill="#627D98">单模块独立完成：ArkUI 表现层 → 控制层 → 规则引擎 → 数据与持久化层，系统能力由 Ability Kit 提供</text>
+
+  <!-- L1 -->
+  <rect x="40" y="86" width="1120" height="96" rx="14" fill="#F4F8FC" stroke="#D4E3F4"/>
+  <rect x="56" y="112" width="118" height="44" rx="10" fill="#DCEBFF"/>
+  <text x="115" y="140" font-size="14" font-weight="700" fill="#1F4E91" text-anchor="middle">表现层</text>
+  <g font-size="13" fill="#102A43">
+    <rect x="192" y="108" width="214" height="52" rx="10" fill="#FFFFFF" stroke="#B9D4F4"/>
+    <text x="299" y="130" text-anchor="middle" font-weight="700">首页 Index</text>
+    <text x="299" y="149" text-anchor="middle" font-size="11" fill="#627D98">继续/新游戏/入口</text>
+    <rect x="420" y="108" width="214" height="52" rx="10" fill="#FFFFFF" stroke="#B9D4F4"/>
+    <text x="527" y="130" text-anchor="middle" font-weight="700">剧情页 StoryPage</text>
+    <text x="527" y="149" text-anchor="middle" font-size="11" fill="#627D98">属性/道具/分支/结局</text>
+    <rect x="648" y="108" width="214" height="52" rx="10" fill="#FFFFFF" stroke="#B9D4F4"/>
+    <text x="755" y="130" text-anchor="middle" font-weight="700">存档页 Archive</text>
+    <text x="755" y="149" text-anchor="middle" font-size="11" fill="#627D98">4 槽位保存/读取/删除</text>
+    <rect x="876" y="108" width="268" height="52" rx="10" fill="#FFFFFF" stroke="#B9D4F4"/>
+    <text x="1010" y="130" text-anchor="middle" font-weight="700">测试页 TestPage + 自定义组件</text>
+    <text x="1010" y="149" text-anchor="middle" font-size="11" fill="#627D98">StatBar/ChoiceCard/SaveSlotCard</text>
+  </g>
+
+  <line x1="600" y1="182" x2="600" y2="208" stroke="#5B7A99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- L2 -->
+  <rect x="40" y="210" width="1120" height="80" rx="14" fill="#F4F8FC" stroke="#D4E3F4"/>
+  <rect x="56" y="228" width="118" height="44" rx="10" fill="#DCEBFF"/>
+  <text x="115" y="256" font-size="14" font-weight="700" fill="#1F4E91" text-anchor="middle">控制层</text>
+  <rect x="192" y="226" width="452" height="48" rx="10" fill="#FFFFFF" stroke="#B9D4F4"/>
+  <text x="418" y="247" text-anchor="middle" font-size="13" font-weight="700" fill="#102A43">GameController</text>
+  <text x="418" y="265" text-anchor="middle" font-size="11" fill="#627D98">开始/选择/回退/存读档/测试，统一编排</text>
+  <rect x="660" y="226" width="484" height="48" rx="10" fill="#FFFFFF" stroke="#B9D4F4"/>
+  <text x="902" y="247" text-anchor="middle" font-size="13" font-weight="700" fill="#102A43">GameSession（跨页面当前状态）</text>
+  <text x="902" y="265" text-anchor="middle" font-size="11" fill="#627D98">页面跳转后恢复当前 GameState 与当前槽位</text>
+
+  <line x1="600" y1="290" x2="600" y2="316" stroke="#5B7A99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- L3 -->
+  <rect x="40" y="318" width="1120" height="100" rx="14" fill="#F4F8FC" stroke="#D4E3F4"/>
+  <rect x="56" y="346" width="118" height="44" rx="10" fill="#DCEBFF"/>
+  <text x="115" y="374" font-size="14" font-weight="700" fill="#1F4E91" text-anchor="middle">规则层</text>
+  <rect x="192" y="338" width="300" height="60" rx="10" fill="#FFFFFF" stroke="#B9D4F4"/>
+  <text x="342" y="361" text-anchor="middle" font-size="13" font-weight="700">StoryEngine</text>
+  <text x="342" y="380" text-anchor="middle" font-size="11" fill="#627D98">条件判断/效果执行/跳转/快照</text>
+  <rect x="508" y="338" width="300" height="60" rx="10" fill="#FFFFFF" stroke="#B9D4F4"/>
+  <text x="658" y="361" text-anchor="middle" font-size="13" font-weight="700">SelfTest + MemoryKV</text>
+  <text x="658" y="380" text-anchor="middle" font-size="11" fill="#627D98">15 项正常/边界/异常用例</text>
+  <rect x="824" y="338" width="320" height="60" rx="10" fill="#FFFFFF" stroke="#B9D4F4"/>
+  <text x="984" y="361" text-anchor="middle" font-size="13" font-weight="700">StoryTypes 数据模型</text>
+  <text x="984" y="380" text-anchor="middle" font-size="11" fill="#627D98">Node/Choice/Condition/Effect/State</text>
+
+  <line x1="600" y1="418" x2="600" y2="444" stroke="#5B7A99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- L4 -->
+  <rect x="40" y="446" width="1120" height="92" rx="14" fill="#F4F8FC" stroke="#D4E3F4"/>
+  <rect x="56" y="470" width="118" height="44" rx="10" fill="#DCEBFF"/>
+  <text x="115" y="498" font-size="14" font-weight="700" fill="#1F4E91" text-anchor="middle">数据层</text>
+  <rect x="192" y="466" width="286" height="52" rx="10" fill="#FFFFFF" stroke="#B9D4F4"/>
+  <text x="335" y="488" text-anchor="middle" font-size="13" font-weight="700">StoryData 剧情图</text>
+  <text x="335" y="507" text-anchor="middle" font-size="11" fill="#627D98">19 节点 / 5 结局 / 道具与分支条件</text>
+  <rect x="494" y="466" width="286" height="52" rx="10" fill="#FFFFFF" stroke="#B9D4F4"/>
+  <text x="637" y="488" text-anchor="middle" font-size="13" font-weight="700">SaveManager</text>
+  <text x="637" y="507" text-anchor="middle" font-size="11" fill="#627D98">自动槽 + 3 手动槽 / 校验修复</text>
+  <rect x="796" y="466" width="348" height="52" rx="10" fill="#FFFFFF" stroke="#B9D4F4"/>
+  <text x="970" y="488" text-anchor="middle" font-size="13" font-weight="700">PreferencesKV / KVStore 抽象</text>
+  <text x="970" y="507" text-anchor="middle" font-size="11" fill="#627D98">系统偏好存储，测试可替换为内存实现</text>
+
+  <line x1="600" y1="538" x2="600" y2="564" stroke="#5B7A99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- L5 -->
+  <rect x="40" y="566" width="1120" height="66" rx="14" fill="#EAF6F1" stroke="#BFE7D8"/>
+  <rect x="56" y="584" width="118" height="30" rx="9" fill="#CDEFE2"/>
+  <text x="115" y="604" font-size="13" font-weight="700" fill="#176B4E" text-anchor="middle">系统能力</text>
+  <text x="192" y="596" font-size="13" fill="#102A43" font-weight="700">@kit.ArkData：preferences 持久化　|　@kit.AbilityKit：UIAbility 上下文与生命周期</text>
+  <text x="192" y="617" font-size="11" fill="#4E7A68">EntryAbility.onCreate 初始化 SaveManager；关闭重启后由 Preferences 恢复状态与槽位</text>
+
+  <rect x="40" y="654" width="1120" height="42" rx="10" fill="#FFF7E6" stroke="#F0D9A8"/>
+  <text x="60" y="680" font-size="12" fill="#7A5A12">核心数据流：页面操作 → GameController → StoryEngine 规则校验/状态变更 → SaveManager 写入 Preferences；启动或读档时反向恢复并驱动 ArkUI 刷新。</text>
+</svg>
