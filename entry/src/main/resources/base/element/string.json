@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "交互式剧情探索与分支决策系统"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "雾港灯塔主入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "雾港灯塔"
+    }
+  ]
+}
