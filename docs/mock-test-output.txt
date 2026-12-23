@@ -1,0 +1,16 @@
+TOTAL=15 PASSED=15 FAILED=0
+PASS [正常] 初始节点与可用选项 || actual=node=start; courage=30; health=80; items=[]; flags.repairedLamp=false; history=0; enabled=3
+PASS [正常] 有效选择驱动状态变更 || actual=node=end; courage=45; health=80; items=[key]; flags.repairedLamp=true; history=2
+PASS [正常] 条件判断控制选项可用性 || actual=before=false; after=true; reason=缺少线索
+PASS [正常] 存档写入与读取恢复 || actual=node=start; courage=42; health=80; items=[battery]; flags.repairedLamp=false; history=0
+PASS [正常] 存档槽位列表与时间 || actual=count=4; autoExists=true; title=起始
+PASS [边界] 属性上下限钳制 || actual=courage=100; health=0
+PASS [边界] 道具去重 || actual=length=1; items=[key]
+PASS [边界] 历史快照栈上限 || actual=history.length=30; node=loop
+PASS [边界] 缺失字段与非法数值容错 || actual=missingFlag=false; invalidNumber=false
+PASS [边界] 损坏/越界字段修复 || actual=node=start; courage=30; health=100; items=[a,b]; flags.repairedLamp=false; history=0
+PASS [异常] 选择不存在的选项 || actual=ok=false; node=start; error=选项不存在: not_exist_choice
+PASS [异常] 未满足条件的选择被拒绝 || actual=ok=false; node=start; error=缺少线索
+PASS [异常] 跳转目标不存在时不提交 || actual=ok=false; node=start; history=0; error=目标节点不存在: ghost
+PASS [异常] 损坏存档隔离 || actual=load=null; corrupt=true
+PASS [异常] 空槽位读取与删除容错 || actual=load=null

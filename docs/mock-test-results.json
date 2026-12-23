@@ -1,0 +1,127 @@
+{
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "初始节点与可用选项",
+      "category": "正常",
+      "input": "新游戏状态；统计初始值 30/30/80，起始节点有 4 个选项",
+      "expected": "node=start；可用选项数=3（need_flag 锁定）",
+      "actual": "node=start; courage=30; health=80; items=[]; flags.repairedLamp=false; history=0; enabled=3",
+      "passed": true
+    },
+    {
+      "name": "有效选择驱动状态变更",
+      "category": "正常",
+      "input": "start→mid→end；奖励 courage+15、道具 key、标志 done",
+      "expected": "node=end；courage=45；含 key；done=true",
+      "actual": "node=end; courage=45; health=80; items=[key]; flags.repairedLamp=true; history=2",
+      "passed": true
+    },
+    {
+      "name": "条件判断控制选项可用性",
+      "category": "正常",
+      "input": "设置 flags.helpedFisher=true 前后比较锁定选项",
+      "expected": "设置前 enabled=false；设置后 enabled=true",
+      "actual": "before=false; after=true; reason=缺少线索",
+      "passed": true
+    },
+    {
+      "name": "存档写入与读取恢复",
+      "category": "正常",
+      "input": "courage=42、items=[battery] 写入槽位 1 后重新读取",
+      "expected": "字段完全一致，node=start、courage=42、含 battery",
+      "actual": "node=start; courage=42; health=80; items=[battery]; flags.repairedLamp=false; history=0",
+      "passed": true
+    },
+    {
+      "name": "存档槽位列表与时间",
+      "category": "正常",
+      "input": "保存 auto 后列出 4 个槽位",
+      "expected": "共 4 个槽位，auto.exists=true、nodeTitle=起始",
+      "actual": "count=4; autoExists=true; title=起始",
+      "passed": true
+    },
+    {
+      "name": "属性上下限钳制",
+      "category": "边界",
+      "input": "courage+100、health-999（初始 30/80）",
+      "expected": "courage=100；health=0",
+      "actual": "courage=100; health=0",
+      "passed": true
+    },
+    {
+      "name": "道具去重",
+      "category": "边界",
+      "input": "连续两次添加同一道具 key",
+      "expected": "items.length=1",
+      "actual": "length=1; items=[key]",
+      "passed": true
+    },
+    {
+      "name": "历史快照栈上限",
+      "category": "边界",
+      "input": "进入循环节点后连续选择 35 次",
+      "expected": "history.length=30（HISTORY_LIMIT）",
+      "actual": "history.length=30; node=loop",
+      "passed": true
+    },
+    {
+      "name": "缺失字段与非法数值容错",
+      "category": "边界",
+      "input": "查询不存在的标志位；数值比较传入无法转换的字符串",
+      "expected": "均返回 false 且不抛异常",
+      "actual": "missingFlag=false; invalidNumber=false",
+      "passed": true
+    },
+    {
+      "name": "损坏/越界字段修复",
+      "category": "边界",
+      "input": "字符串属性、超上限体力、数字型道具、非布尔标志",
+      "expected": "courage 回退 30；health 钳为 100；非法道具剔除；非 true 标志为 false",
+      "actual": "node=start; courage=30; health=100; items=[a,b]; flags.repairedLamp=false; history=0",
+      "passed": true
+    },
+    {
+      "name": "选择不存在的选项",
+      "category": "异常",
+      "input": "choiceId=not_exist_choice",
+      "expected": "ok=false，原状态不变",
+      "actual": "ok=false; node=start; error=选项不存在: not_exist_choice",
+      "passed": true
+    },
+    {
+      "name": "未满足条件的选择被拒绝",
+      "category": "异常",
+      "input": "未获得 clue 标志时选择 need_flag",
+      "expected": "ok=false，提示缺少线索，节点不变",
+      "actual": "ok=false; node=start; error=缺少线索",
+      "passed": true
+    },
+    {
+      "name": "跳转目标不存在时不提交",
+      "category": "异常",
+      "input": "选项 next=ghost（节点缺失）",
+      "expected": "ok=false，状态回滚为选择前（history=0、node=start）",
+      "actual": "ok=false; node=start; history=0; error=目标节点不存在: ghost",
+      "passed": true
+    },
+    {
+      "name": "损坏存档隔离",
+      "category": "异常",
+      "input": "槽位 2 写入非法 JSON 后读取并列出",
+      "expected": "load=null 不抛异常；槽位标记 corrupt=true",
+      "actual": "load=null; corrupt=true",
+      "passed": true
+    },
+    {
+      "name": "空槽位读取与删除容错",
+      "category": "异常",
+      "input": "读取从未保存的槽位 3，并删除不存在的槽位",
+      "expected": "load=null；删除不抛异常",
+      "actual": "load=null",
+      "passed": true
+    }
+  ]
+}
