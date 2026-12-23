@@ -16,3 +16,4 @@
 *.log
 
 docs/*_canvas.py
+docs/video/frames/

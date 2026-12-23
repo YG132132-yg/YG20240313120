@@ -115,7 +115,15 @@ TOTAL=15 PASSED=15 FAILED=0
 powershell -ExecutionPolicy Bypass -File scripts\capture-screen.ps1 -Name 02-story
 ```
 
-录屏可按“新游戏 → 条件分支 → 获得道具/属性变化 → 自动存档 → 杀进程 → 继续游戏 → 读档/回退 → 测试页”的顺序补录。
+已通过 `scripts/record_demo.py` 自动操作模拟器并生成 53 秒演示视频，覆盖首页恢复、条件分支与锁定提示、手动存档成功、强制停止后重启恢复、模块测试 15/15：
+
+[![交互式剧情探索系统操作录屏](docs/video/poster.jpg)](docs/video/story-decision-demo.mp4)
+
+视频文件：[`docs/video/story-decision-demo.mp4`](docs/video/story-decision-demo.mp4)。重新录制可执行：
+
+```powershell
+python scripts\record_demo.py
+```
 
 ## Git 提交
 
